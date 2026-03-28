@@ -18,6 +18,7 @@
 #include "trajopt/motor.hpp"
 #include "trajopt/path/path.hpp"
 #include "trajopt/path/path_builder.hpp"
+#include "trajopt/util/motor.hpp"
 #include "trajopt/util/symbol_exports.hpp"
 
 namespace trajopt {
