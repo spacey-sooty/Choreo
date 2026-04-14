@@ -252,6 +252,7 @@ SwerveTrajectoryGenerator::SwerveTrajectoryGenerator(
           v_wrt_robot.y() + translation.x() * ω.at(index)};
       Translation2v<double> module_force{Fx.at(index).at(module_index),
                                          Fy.at(index).at(module_index)};
+      auto F_wrt_robot = module_force.rotate_by(-θ_k);
 
       const auto kV = path.drivetrain.motor_config.kV;
       const auto R = path.drivetrain.motor_config.resistance();
@@ -270,11 +271,11 @@ SwerveTrajectoryGenerator::SwerveTrajectoryGenerator(
 
       auto F_wrt_robot = module_force.rotate_by(-θ_k);
 
-      // friction = μmg
-      const double normal_force_per_wheel =
-          path.drivetrain.mass * 9.8 / num_wheels;
-      const double wheel_max_friction_force =
-          path.drivetrain.wheel_cof * normal_force_per_wheel;
+      problem.subject_to(slp::abs(v) <= v_supply);
+      problem.subject_to(slp::abs((2 * v - omega * kV) * (2 * v - omega * kV) -
+                                  (omega * kV) * (omega * kV)) <=
+                         4 * I_supply_limit * R * v_supply);
+      problem.subject_to(slp::abs(v - omega * kV) <= I_stator_limit * R);
 
       auto v_norm = slp::sqrt(v_wheel_wrt_robot.squared_norm() + 1e-6);
       auto F_dot_v = F_wrt_robot.dot(v_wheel_wrt_robot);
