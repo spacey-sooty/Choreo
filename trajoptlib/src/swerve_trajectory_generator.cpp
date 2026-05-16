@@ -269,14 +269,6 @@ SwerveTrajectoryGenerator::SwerveTrajectoryGenerator(
       // simplification to model increased V_motor due to kS
       const double I_free = kS / R;
 
-      auto F_wrt_robot = module_force.rotate_by(-θ_k);
-
-      problem.subject_to(slp::abs(v) <= v_supply);
-      problem.subject_to(slp::abs((2 * v - omega * kV) * (2 * v - omega * kV) -
-                                  (omega * kV) * (omega * kV)) <=
-                         4 * I_supply_limit * R * v_supply);
-      problem.subject_to(slp::abs(v - omega * kV) <= I_stator_limit * R);
-
       auto v_norm = slp::sqrt(v_wheel_wrt_robot.squared_norm() + 1e-6);
       auto F_dot_v = F_wrt_robot.dot(v_wheel_wrt_robot);
       auto F_norm_sq = F_wrt_robot.squared_norm();
