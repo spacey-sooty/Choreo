@@ -32,3 +32,9 @@ site/
 # Playwright
 /test-results/
 /playwright-report/
+
+cli/
+test-tmp*/
+
+# Local PR-benchmark output (scripts/bench-local.sh)
+bench-local/
